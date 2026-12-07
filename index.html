@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fiche organe</title>
+<style>
+:root{--bg:#fff;--tx:#1d2d3e;--tx2:#556b82;--tx3:#556b82;--ln:#e5e8ea;--bd:#bcc3ca;--ac:#0070f2;--ach:#0064d9;--on:#fff;--err:#aa0808;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#12171c;--tx:#eaecee;--tx2:#a9b4be;--tx3:#a9b4be;--ln:#2e3b47;--bd:#5b738b;--ac:#4db1ff;--ach:#99d1ff;--on:#12171c;--err:#ff9e9e;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 "72","72full",Arial,Helvetica,sans-serif}
+main{max-width:640px;margin:0 auto;padding:8px 16px 24px}
+.sb{display:flex;justify-content:flex-end;padding:12px 16px 0;max-width:640px;margin:0 auto;box-sizing:border-box}
+.sb[hidden],[hidden]{display:none!important}
+.sbr{display:flex;gap:12px}
+h1{font-size:20px;font-weight:700;margin:0}
+.sm{font-size:12px;color:var(--tx3);margin:0}
+label{display:block;font-size:14px;margin:16px 0 4px}
+select,input,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;width:100%;box-sizing:border-box;min-height:40px}
+input[readonly]{color:var(--tx2);background:var(--ln)}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:-1px}
+.btn{font:inherit;color:var(--ac);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:0 16px;min-height:40px;width:100%;box-sizing:border-box;cursor:pointer;text-align:center}
+label.btn,a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+label.btn{margin:16px 0 0}
+a.btn{margin-top:16px}
+.pri{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.pri:hover{background:var(--ach);border-color:var(--ach)}
+.hb{width:auto}
+.lnk{font:inherit;background:none;border:0;color:var(--ac);cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ph{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:8px}
+.pt{flex:1 1 200px;min-width:0}
+#ok{margin-top:12px;font-size:13px;color:var(--ac)}
+#ok.bad{color:var(--err)}
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--ln);margin-top:16px}
+.tab{font:inherit;background:none;color:var(--tx2);border:0;border-bottom:3px solid transparent;padding:0 16px 0 0;margin-right:16px;min-height:40px;cursor:pointer;white-space:nowrap}
+.tab.on{color:var(--ac);border-bottom-color:var(--ac)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px 16px;margin-top:16px}
+.stats b{display:block;font-size:20px;font-weight:400;font-variant-numeric:tabular-nums}
+.card{margin-top:24px}
+.card h2{font-size:16px;font-weight:700;margin:0 0 8px}
+.cb{position:relative;width:100%;height:200px}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--tx3)}
+.it{padding:12px 0;border-top:1px solid var(--ln)}
+.it p{margin:2px 0}
+.act{display:flex;gap:16px;margin-top:6px;font-size:13px}
+.card .more{display:block;width:auto;border:0;background:none;padding:8px 0;margin:4px 0 0}
+.err{color:var(--err);font-size:12px;margin:8px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bt{margin-top:24px}
+.stabs{display:flex;overflow-x:auto;margin:0 0 12px}.stabs .tab{min-height:32px;font-size:13px}
+.th,.pv{display:block;max-width:140px;border-radius:8px;margin-top:8px}
+.pv{max-width:100%;max-height:220px}
+</style>
+</head>
+<body>
+<header class="sb" id="sb" hidden><span class="sbr"><span class="sm" id="usr"></span><button type="button" class="lnk" id="out">Se déconnecter</button></span></header>
+<main>
+<div id="login" hidden>
+<div class="card" style="margin-top:40px"><h2>Connexion</h2>
+<p class="sm">Connectez-vous pour accéder à la fiche de l’organe.</p>
+<label for="lu">Identifiant</label><input id="lu" autocomplete="username" autocapitalize="none">
+<label for="lp">Mot de passe</label><input id="lp" type="password" autocomplete="current-password">
+<p class="err" id="le" hidden></p>
+<button class="btn pri bt" id="li" type="button">Se connecter</button>
+</div></div>
+
+<div id="app" hidden>
+<div id="main">
+<div class="ph"><div class="pt"><p class="sm">Organe</p><h1 id="nm"></h1><p class="sm" id="loc"></p><button type="button" class="lnk" id="eo" hidden>Modifier la fiche</button></div><button class="btn pri hb" id="rep" type="button">Lancer un tag</button></div>
+<p id="ok" hidden></p>
+<div class="tabs" id="tabs" hidden><button type="button" id="b1" class="tab on">Fiche organe</button><button type="button" id="b2" class="tab">Maintenance autonome</button></div>
+
+<div id="t1" hidden>
+<div class="stats" id="stats"></div>
+<div class="card"><h2>MTTF de chaque organe</h2>
+<div class="cb"><canvas id="c" role="img" aria-label="MTTF en heures de fonctionnement de chaque organe successif">MTTF de chaque organe.</canvas></div>
+<p class="sm">Chaque point : heures de fonctionnement jusqu’à la panne. Pointillé : MTTF moyen.</p>
+<p class="sm" id="trend" style="margin-top:8px"></p></div>
+<div class="card"><h2>Historique des pannes</h2><div id="hist"></div><button type="button" class="lnk" id="af">Ajouter une intervention</button></div>
+</div>
+
+<div id="t2" hidden>
+<div id="adm2" hidden>
+<div class="stats" id="tstats"></div>
+<div class="card"><h2>Tags par mois</h2><div class="stabs"><button type="button" id="s1" class="tab on">Total des tags enregistrés</button><button type="button" id="s2" class="tab">Total des tags traités</button></div><div class="cb"><canvas id="c2" role="img" aria-label="Nombre de tags par mois sur les six derniers mois">Tags par mois.</canvas></div></div>
+<a class="btn" id="exp" href="/api/export" download>Télécharger les tags (ZIP : données et photos)</a>
+</div>
+<div class="card"><h2>Liste des tags</h2><div id="tlist"></div></div>
+</div>
+</div>
+
+<div id="newtag" hidden>
+<div class="card"><h2>Lancer un tag</h2>
+<label for="ty">Type d’anomalie</label>
+<select id="ty"></select>
+<div class="two"><div><label for="d1">Date</label><input id="d1" readonly></div><div><label for="d2">Date d’observation</label><input id="d2" type="date"></div></div>
+<label for="mc">Machine</label><input id="mc" readonly>
+<label for="og">Organe</label><input id="og" readonly>
+<label for="ds">Description de l’anomalie</label><textarea id="ds" rows="4" maxlength="2000"></textarea>
+<label for="by">Anomalie découverte par</label><input id="by" readonly>
+<label class="btn" for="pf">Prendre une photo</label>
+<input id="pf" type="file" accept="image/*" capture="environment" hidden>
+<img id="pv" class="pv" alt="Photo de l’anomalie" hidden>
+<p class="err" id="te" hidden></p>
+<div class="two bt"><button class="btn pri" id="cr" type="button">Créer le tag</button><button class="btn" id="an" type="button">Annuler</button></div>
+</div></div>
+
+<div id="edit" hidden>
+<div class="card"><h2 id="eh"></h2><div id="ef"></div>
+<p class="err" id="ee" hidden></p>
+<div class="two bt"><button class="btn pri" id="es" type="button">Enregistrer</button><button class="btn" id="ec" type="button">Annuler</button></div>
+</div></div>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+var TYPES=["Défauts mineurs","Absence des conditions de base","Zones difficiles d’accès (HTR - Hard to Reach)","Source de contamination","Défauts qualité","Équipements / éléments inutiles","Conditions dangereuses / situations à risque"];
+var ME,cur,O,F=[],T=[],tab=1,sub=1,ph="",E=null,lim={hist:4,tlist:4},store={},chart,chart2;
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fd(d){var p=String(d).slice(0,10).split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+function nf(x,d){return x.toLocaleString("fr-FR",{maximumFractionDigits:d})}
+function dd(a,b){return Math.round((new Date(a)-new Date(b))/864e5)}
+function ml(d){return new Date(d).toLocaleDateString("fr-FR",{month:"short",year:"2-digit"})}
+function dark(){return matchMedia("(prefers-color-scheme: dark)").matches}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function cols(){var d=dark();return{c:d?"#4db1ff":"#0070f2",t:d?"#a9b4be":"#556b82",g:d?"#2e3b47":"#e5e8ea"}}
+function tiles(a){return a.map(function(x){return "<div><span class=\"sm\">"+x[0]+"</span><b>"+x[1]+"</b></div>"}).join("")}
+function flash(t,bad){var o=$("ok");o.textContent=t;o.className=bad?"bad":"";o.hidden=false}
+async function api(url,opt){
+ opt=opt||{};opt.credentials="same-origin";
+ if(opt.body&&typeof opt.body!=="string"){opt.body=JSON.stringify(opt.body);opt.headers={"Content-Type":"application/json"}}
+ var r=await fetch(url,opt),j=null;
+ try{j=await r.json()}catch(e){}
+ if(r.status===401&&url!=="/api/login"){showLogin();throw new Error("Session expirée")}
+ if(!r.ok)throw new Error((j&&j.error)||("Erreur "+r.status));
+ return j;
+}
+function pg(id,h){
+ store[id]=h;
+ var a=h.split('<div class="it">').slice(1),n=lim[id],b,o=a.slice(0,n).map(function(x){return '<div class="it">'+x}).join("");
+ if(a.length>n)o+='<button type="button" class="btn more">Voir plus</button>';
+ $(id).innerHTML=o;
+ b=$(id).querySelector(".more");
+ if(b)b.onclick=function(){lim[id]+=4;pg(id,store[id])};
+}
+function acts(k,id){return ME.role==="admin"?"<div class=\"act\"><button type=\"button\" class=\"lnk\" data-a=\"e\" data-k=\""+k+"\" data-id=\""+id+"\">Modifier</button><button type=\"button\" class=\"lnk\" data-a=\"d\" data-k=\""+k+"\" data-id=\""+id+"\">Supprimer</button></div>":""}
+
+function showLogin(){ME=null;$("app").hidden=true;$("sb").hidden=true;$("login").hidden=false}
+async function enter(u){
+ ME=u;$("usr").textContent=u.username+" ("+(u.role==="admin"?"administrateur":"opérateur")+")";
+ $("login").hidden=true;$("app").hidden=false;$("sb").hidden=false;await load();
+}
+async function load(){
+ try{
+  var list=await api("/api/organs"),id=location.hash.slice(1);
+  if(!list.some(function(x){return x.id===id}))id=list[0]&&list[0].id;
+  if(!id){flash("Aucun organe configuré.",true);return}
+  cur=id;var d=await api("/api/organs/"+cur);O=d.organ;F=d.failures||[];
+  T=await api("/api/organs/"+cur+"/tags");
+  lim.hist=4;lim.tlist=4;closeAll();draw();
+ }catch(e){if(ME)flash(e.message,true)}
+}
+function closeAll(){$("newtag").hidden=true;$("edit").hidden=true;$("main").hidden=false}
+function draw(){
+ var ad=ME.role==="admin";
+ $("nm").textContent=O.name;$("loc").textContent=O.location+" — équipement "+O.equipment;
+ $("tabs").hidden=!ad;$("eo").hidden=!ad;$("adm2").hidden=!ad;
+ if(!ad)tab=2;
+ show(tab);
+}
+function show(t){
+ var ad=ME.role==="admin";tab=t;
+ $("t1").hidden=!(ad&&t===1);$("t2").hidden=!(t===2||!ad);
+ $("b1").className="tab"+(t===1?" on":"");$("b2").className="tab"+(t===2?" on":"");
+ if(ad&&t===1)renderFiche();else renderTags();
+}
+function renderFiche(){
+ var L=[],lab=[],ld="",C=cols();
+ F.forEach(function(x){if(x.replaced_hours){L.push(x.replaced_hours);ld=x.date;lab.push(ml(x.date))}});
+ var n=L.length,avg=n?L.reduce(function(a,b){return a+b},0)/n:0,yrs=(Date.now()-new Date(O.commissioned))/315576e5;
+ $("stats").innerHTML=tiles([["MTTF moyen",n?nf(avg,0)+" h":"—"],["Dernier changement",n?fd(ld):"—"],["Remplacements par an",n&&yrs>0?nf(n/yrs,1)+" / an":"—"],["Organe en service depuis",nf(O.hours,0)+" h"]]);
+ if(n){var r=L[n-1]/avg,pc=Math.round(Math.abs(1-r)*100);
+  $("trend").textContent=(r<0.85?"Le dernier organe a tenu "+pc+" % de moins que la moyenne.":r>1.15?"Le dernier organe a tenu "+pc+" % de plus que la moyenne.":"Le dernier organe a tenu à peu près la moyenne.")+" L’organe en service a atteint "+Math.round(O.hours/avg*100)+" % du MTTF moyen."}
+ else $("trend").textContent="Aucun remplacement enregistré.";
+ if(chart){chart.destroy();chart=null}
+ if(n)chart=new Chart($("c"),{type:"line",data:{labels:lab,datasets:[{label:"MTTF",data:L,borderColor:C.c,fill:false,borderWidth:2,tension:0.2,pointRadius:4,pointBackgroundColor:C.c},{label:"MTTF moyen",data:L.map(function(){return Math.round(avg)}),borderColor:C.t,borderWidth:1.5,borderDash:[6,4],pointRadius:0,fill:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{color:C.t,font:{size:11}}},y:{grid:{color:C.g},ticks:{color:C.t,font:{size:11},callback:function(v){return v+" h"}}}}}});
+ var h="";
+ F.slice().reverse().forEach(function(x){h+="<div class=\"it\"><div class=\"row\"><span>"+fd(x.date)+"</span></div><p>"+esc(x.description)+(x.replaced_hours?" — organe remplacé après "+nf(x.replaced_hours,0)+" h de fonctionnement":"")+"</p><p class=\"sm\">Intervenant : "+esc(x.technician)+"</p>"+acts("f",x.id)+"</div>"});
+ pg("hist",h);
+}
+function renderTags(){
+ var ad=ME.role==="admin",h="",C=cols();
+ if(ad){
+  var cl=0,sd=0,ct={},cc={},ks=[],lb=[],d=new Date(),j,m,k,nT=T.length;
+  T.forEach(function(x){if(x.closed){cl++;sd+=dd(x.closed,x.created);k=x.closed.slice(0,7);cc[k]=(cc[k]||0)+1}k=x.created.slice(0,7);ct[k]=(ct[k]||0)+1});
+  $("tstats").innerHTML=tiles([["Tags posés",nT],["Taux de clôture",nT?Math.round(cl/nT*100)+" %":"—"],["Délai moyen de clôture",cl?nf(sd/cl,1)+" j":"—"],["Tags ouverts",nT-cl]]);
+  for(j=5;j>=0;j--){m=new Date(d.getFullYear(),d.getMonth()-j,1);k=m.getFullYear()+"-"+String(m.getMonth()+1).padStart(2,"0");ks.push((sub===1?ct:cc)[k]||0);lb.push(m.toLocaleDateString("fr-FR",{month:"short"}))}
+  $("s1").className="tab"+(sub===1?" on":"");$("s2").className="tab"+(sub===2?" on":"");
+  if(chart2)chart2.destroy();
+  chart2=new Chart($("c2"),{type:"bar",data:{labels:lb,datasets:[{label:sub===1?"Tags enregistrés":"Tags traités",data:ks,backgroundColor:C.c+"99",borderRadius:4,maxBarThickness:24}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{color:C.t,font:{size:11}}},y:{beginAtZero:true,grid:{color:C.g},ticks:{color:C.t,font:{size:11},stepSize:1,precision:0}}}}});
+ }
+ T.slice().reverse().forEach(function(x){
+  h+="<div class=\"it\"><div class=\"row\"><span>"+fd(x.created)+" · "+esc(x.type)+"</span><span>"+(x.closed?"Clos le "+fd(x.closed):"Ouvert")+"</span></div><p>"+esc(x.description)+"</p>";
+  var s=[];if(ad)s.push("Découvert par "+esc(x.found_by));if(x.observed!==x.created)s.push("observé le "+fd(x.observed));
+  if(s.length)h+="<p class=\"sm\">"+s.join(", ")+"</p>";
+  if(x.photo)h+="<img class=\"th\" loading=\"lazy\" alt=\"Photo de l’anomalie\" src=\"/api/photos/"+esc(x.photo)+"\">";
+  h+=acts("t",x.id)+"</div>";
+ });
+ pg("tlist",h);
+}
+
+// ----- admin: edit / add / delete -----
+var DEFS={
+ organ:[["name","Nom de l’organe","text"],["location","Ligne / machine","text"],["equipment","Équipement","text"],["hours","Heures de l’organe en service","number"],["commissioned","Première mise en service","date"]],
+ failure:[["date","Date","date"],["description","Description","text"],["technician","Intervenant","text"],["replaced_hours","Heures de fonctionnement si l’organe a été remplacé (sinon vide)","number"]],
+ tag:[["type","Type d’anomalie","type"],["observed","Date d’observation","date"],["description","Description","area"],["found_by","Découvert par","text"],["closed","Date de clôture (vide = ouvert)","date"]]
+};
+function openEdit(kind,o,title){
+ E={kind:kind,id:o.id};$("eh").textContent=title;$("ee").hidden=true;
+ var h="";
+ DEFS[kind].forEach(function(d){
+  var v=o[d[0]]==null?"":o[d[0]],id="e_"+d[0];
+  h+="<label for=\""+id+"\">"+d[1]+"</label>";
+  if(d[2]==="area")h+="<textarea id=\""+id+"\" rows=\"4\">"+esc(v)+"</textarea>";
+  else if(d[2]==="type")h+="<select id=\""+id+"\">"+TYPES.map(function(t){return "<option"+(t===v?" selected":"")+">"+esc(t)+"</option>"}).join("")+"</select>";
+  else h+="<input id=\""+id+"\" type=\""+d[2]+"\""+(d[2]==="number"?" step=\"any\" min=\"0\"":"")+" value=\""+esc(v)+"\">";
+ });
+ if(kind==="tag"&&o.photo)h+="<label style=\"display:flex;gap:8px;align-items:center\"><input id=\"e_rp\" type=\"checkbox\" style=\"width:auto;min-height:0\"> Supprimer la photo</label>";
+ $("ef").innerHTML=h;$("main").hidden=true;$("edit").hidden=false;scrollTo(0,0);
+}
+$("es").onclick=async function(){
+ var b={},url,m;
+ DEFS[E.kind].forEach(function(d){var v=$("e_"+d[0]).value;b[d[0]]=d[2]==="number"?(v===""?null:Number(v)):v});
+ if(E.kind==="tag"&&$("e_rp"))b.remove_photo=$("e_rp").checked;
+ if(E.kind==="organ"){url="/api/organs/"+cur;m="PUT"}
+ else if(E.kind==="failure"){url=E.id?"/api/failures/"+E.id:"/api/organs/"+cur+"/failures";m=E.id?"PUT":"POST"}
+ else{url="/api/tags/"+E.id;m="PUT"}
+ try{await api(url,{method:m,body:b});await load();flash("Modifications enregistrées.")}catch(e){$("ee").textContent=e.message;$("ee").hidden=false}
+};
+$("ec").onclick=function(){closeAll();scrollTo(0,0)};
+$("eo").onclick=function(){openEdit("organ",O,"Modifier la fiche")};
+$("af").onclick=function(){openEdit("failure",{date:today()},"Ajouter une intervention")};
+document.addEventListener("click",async function(e){
+ var b=e.target.closest&&e.target.closest("[data-a]");if(!b||!ME||ME.role!=="admin")return;
+ var id=+b.dataset.id,f=b.dataset.k==="f",o=(f?F:T).find(function(x){return x.id===id});if(!o)return;
+ if(b.dataset.a==="e")openEdit(f?"failure":"tag",o,f?"Modifier l’intervention":"Modifier le tag");
+ else if(confirm("Supprimer définitivement cet élément ?")){
+  try{await api((f?"/api/failures/":"/api/tags/")+id,{method:"DELETE"});await load();flash("Élément supprimé.")}catch(err){flash(err.message,true)}
+ }
+});
+
+// ----- login / navigation -----
+$("li").onclick=async function(){
+ try{var u=await api("/api/login",{method:"POST",body:{username:$("lu").value,password:$("lp").value}});$("le").hidden=true;$("lp").value="";await enter(u)}
+ catch(e){$("le").textContent=e.message;$("le").hidden=false}
+};
+$("lp").onkeydown=function(e){if(e.key==="Enter")$("li").click()};
+$("out").onclick=async function(){try{await api("/api/logout",{method:"POST"})}catch(e){}showLogin()};
+$("b1").onclick=function(){show(1)};$("b2").onclick=function(){show(2)};
+$("s1").onclick=function(){sub=1;renderTags()};$("s2").onclick=function(){sub=2;renderTags()};
+window.addEventListener("hashchange",function(){if(ME)load()});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(ME&&!$("main").hidden)show(tab)});
+
+// ----- Lancer un tag -----
+$("ty").innerHTML="<option value=\"\">Choisir un type</option>"+TYPES.map(function(t){return "<option>"+esc(t)+"</option>"}).join("");
+$("rep").onclick=function(){
+ var t=today();
+ $("ty").value="";$("d1").value=fd(t);$("d2").value=t;$("d2").max=t;
+ $("mc").value=O.location+", équipement "+O.equipment;$("og").value=O.name;$("ds").value="";$("by").value=ME.username;
+ $("pf").value="";ph="";$("pv").hidden=true;$("te").hidden=true;
+ $("main").hidden=true;$("newtag").hidden=false;scrollTo(0,0);
+};
+$("pf").onchange=function(){
+ var f=this.files[0];if(!f)return;
+ var r=new FileReader();
+ r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ph=c.toDataURL("image/jpeg",0.7);$("pv").src=ph;$("pv").hidden=false};im.src=r.result};
+ r.readAsDataURL(f);
+};
+$("cr").onclick=async function(){
+ if(!$("ty").value||!$("ds").value.trim()||!$("d2").value){$("te").textContent="Choisissez un type d’anomalie et décrivez l’anomalie.";$("te").hidden=false;return}
+ try{
+  await api("/api/organs/"+cur+"/tags",{method:"POST",body:{type:$("ty").value,description:$("ds").value.trim(),observed:$("d2").value,photo:ph}});
+  tab=2;await load();flash("Tag créé.");scrollTo(0,0);
+ }catch(e){$("te").textContent=e.message;$("te").hidden=false}
+};
+$("an").onclick=function(){closeAll();scrollTo(0,0)};
+api("/api/me").then(enter).catch(showLogin);
+</script>
+</body>
+</html>

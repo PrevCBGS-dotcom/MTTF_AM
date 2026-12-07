@@ -1,0 +1,24 @@
+# Render blueprint. A persistent disk requires a paid instance (free instances lose all files on restart).
+services:
+  - type: web
+    name: fiche-organe
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: OPER_PASSWORD
+        sync: false

@@ -1,0 +1,13 @@
+{
+  "name": "fiche-organe-app",
+  "version": "1.0.0",
+  "private": true,
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "better-sqlite3": "^11.5.0",
+    "express": "^4.21.2"
+  }
+}
